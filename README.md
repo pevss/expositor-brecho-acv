@@ -1,6 +1,6 @@
 # 🛍️ Expositor de Peças — Brechó ACV
 
-Uma plataforma desenvolvida para apresentar e facilitar a visualização das peças disponíveis no brechó da **ACV (Associação...)**.
+Uma plataforma desenvolvida para apresentar e facilitar a visualização das peças disponíveis no brechó da **ACV (Associação Caminhos para a vida)**.
 
 O projeto tem como objetivo oferecer uma vitrine digital acessível, permitindo que os visitantes conheçam as peças disponíveis sem precisar consultar diretamente a associação.
 
