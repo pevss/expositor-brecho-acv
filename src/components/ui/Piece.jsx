@@ -1,28 +1,67 @@
-import { pieceCtaLabel, pieceImageAltText } from "../../config";
+import Button from "./Button";
+
+import { StarIcon } from "@phosphor-icons/react";
+
+import { pieceCtaLabel } from "../../config";
 
 export default function Piece({ piece, onClick }) {
 	const {
 		peca,
 		categoria,
 		tamanhoQuantidade,
-		preco,
+		// preco, // eu real nao sei onde colocar o preco dentro desse componente
 		status,
 		foto,
 		destaque,
 	} = piece;
 
+	const statusSpanStyleMap = {
+		Disponível: "border-leaf-green bg-lime-green/20 text-leaf-green",
+		Reservada: "border-amber-600 bg-amber-300/20 text-amber-600",
+		Vendida: "border-red-900 bg-red-500/20 text-red-900",
+	};
+
+	const isHighlighted = destaque === "Sim";
+
 	return (
-		<li>
-			<img src={foto} alt={pieceImageAltText} />
-			<div>
-				<div>
-					<div>
-						<span>{categoria}</span>
-						<span>{tamanhoQuantidade}</span>
+		<li className="flex flex-col gap-0">
+			<div
+				className="relative h-72 bg-no-repeat bg-cover bg-center rounded-t-3xl"
+				style={{ backgroundImage: `url(${foto})` }}
+			>
+				<span
+					className={` absolute top-3 right-3 rounded-full border font-semibold text-xs px-3.5 py-1.5 backdrop-blur-xs ${statusSpanStyleMap[status]}`}
+				>
+					{status}
+				</span>
+				{isHighlighted && (
+					<StarIcon
+						className="absolute top-3 left-3 rounded-full border p-1.5 border-yellow-400 text-yellow-400 bg-yellow-400/20"
+						size={28}
+						weight="fill"
+					/>
+				)}
+			</div>
+			<div className="flex flex-col gap-3.5 p-3.5 rounded-b-3xl border-main-border border w-full">
+				<div className="flex flex-col gap-1">
+					<div className="flex justify-between items-center">
+						<span className="font-medium text-base">
+							{categoria}
+						</span>
+						<span className="font-medium text-base">
+							{tamanhoQuantidade}
+						</span>
 					</div>
-					<span>{peca}</span>
+					<span
+						className="font-semibold text-xl truncate capitalize"
+						title={peca}
+					>
+						{peca}
+					</span>
 				</div>
-				<div>{pieceCtaLabel}</div>
+				<Button onClick={() => onClick(piece)} isFullWidth={true}>
+					{pieceCtaLabel}
+				</Button>
 			</div>
 		</li>
 	);

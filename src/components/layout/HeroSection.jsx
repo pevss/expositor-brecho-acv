@@ -1,4 +1,6 @@
-export default function HeroSection({ config }) {
+import Button from "../ui/Button";
+
+export default function HeroSection({ config, onExplore }) {
 	const {
 		textoPrincipalHome,
 		textoSecundarioHome,
@@ -23,9 +25,9 @@ export default function HeroSection({ config }) {
 						</h1>
 						<p className="text-xl">{textoSecundarioHome}</p>
 					</div>
-					<div className="text-base font-extrabold uppercase text-leaf-green bg-lime-green px-8 py-4 w-fit rounded-sm">
-						{textoBotaoHome}
-					</div>
+					<Button onClick={onExplore} isFullWidth={false}>
+						{textoBotaoHome?.toUpperCase()}
+					</Button>
 				</div>
 				<div
 					className="w-1/2 bg-no-repeat bg-cover"

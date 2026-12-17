@@ -1,52 +1,58 @@
-import { useEffect, useState } from "react";
-import getPiecesSheetData from "./model/getPiecesSheetData";
+import { useState, useRef } from "react";
 
 import HeroSection from "./components/layout/HeroSection";
 import PiecesSection from "./components/layout/PiecesSection";
-import getSiteConfigSheetData from "./model/getSiteConfigSheet";
+
+import usePieces from "./hooks/usePieces";
+import useSiteConfig from "./hooks/useSiteConfig";
 
 export default function App() {
-	const [siteConfig, setSiteConfig] = useState({});
-	const [pieces, setPieces] = useState([]);
+	const { siteConfig, isSiteConfigLoading } = useSiteConfig();
+	const { pieces, arePiecesLoading } = usePieces();
+
 	const [filters, setFilters] = useState({
 		category: null,
 		sizeQuantity: null,
+		status: null,
+		highlights: false,
 	});
-
-	// const categories = new Set(pieces.map((piece) => piece.categoria));
-	// const sizesQuantities = new Set(
-	// 	pieces.map((piece) => piece.tamanhoQuantidade),
-	// );
-
+	const categories = Array.from(
+		new Set(pieces.map((piece) => piece.categoria)),
+	);
+	const sizesQuantities = Array.from(
+		new Set(pieces.map((piece) => piece.tamanhoQuantidade)),
+	);
+	const status = Array.from(new Set(pieces.map((piece) => piece.status)));
 	const filteredPieces = pieces.filter(
 		(piece) =>
 			(!filters.category || piece.categoria === filters.category) &&
 			(!filters.sizeQuantity ||
-				piece.tamanhoQuatidade === filters.sizeQuantity),
+				piece.tamanhoQuatidade === filters.sizeQuantity) &&
+			(!filters.status || piece.status === filters.status) &&
+			(!filters.highlights || piece.destaque === "Sim"),
 	);
 
-	useEffect(() => {
-		const fetchPieces = async function () {
-			const pieces = await getPiecesSheetData();
-			setPieces(pieces);
-		};
-
-		fetchPieces();
-	}, [setPieces]);
-
-	useEffect(() => {
-		const fetchConfig = async function () {
-			const config = await getSiteConfigSheetData();
-			setSiteConfig(config);
-		};
-
-		fetchConfig();
-	}, [setSiteConfig]);
+	const piecesRef = useRef(null);
+	const scrollToPiecesSection = function () {
+		piecesRef.current?.scrollIntoView({
+			behavior: "smooth",
+			block: "start",
+		});
+	};
 
 	return (
 		<div className="bg-main-bg text-main-text">
-			<HeroSection config={siteConfig} />
-			<PiecesSection pieces={filteredPieces} setFilters={setFilters} />
+			<HeroSection
+				config={siteConfig}
+				onExplore={scrollToPiecesSection}
+			/>
+			<div ref={piecesRef}>
+				<PiecesSection
+					pieces={filteredPieces}
+					setFilters={setFilters}
+					siteConfig={siteConfig}
+				/>
+			</div>
 		</div>
 	);
 }
