@@ -64,25 +64,25 @@ export default function Modal() {
 		>
 			<dialog
 				open
-				className="
+				className={`${hasHeader ? "p-4" : "p-0"}
                     m-0 relative
                     flex flex-col gap-5
-                    p-4 rounded-2xl
-                    bg-card
-                    w-full min-w-0 max-w-2xl
+                    rounded-2xl
+                    bg-white text-main-text
+                    w-full min-w-0 max-w-2xl md:max-w-3xl
                     max-h-[calc(100dvh-2rem)]
                     overflow-y-auto
-                "
+                `}
 			>
 				{hasHeader && (
 					<div className="flex gap-5 items-center justify-between">
-						<span className="font-display text-ink">
+						<span className="font-semibold">
 							{modalLabel}
 						</span>
 
 						<XIcon
 							size={20}
-							className="cursor-pointer text-ink-soft"
+							className="cursor-pointer text-main-text/60"
 							onClick={closeModal}
 						/>
 					</div>

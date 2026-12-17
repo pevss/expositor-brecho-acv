@@ -44,11 +44,13 @@ export default function App() {
 		<div className="bg-main-bg text-main-text">
 			<HeroSection
 				config={siteConfig}
+				isLoading={isSiteConfigLoading}
 				onExplore={scrollToPiecesSection}
 			/>
 			<div ref={piecesRef}>
 				<PiecesSection
 					pieces={filteredPieces}
+					isLoading={arePiecesLoading}
 					setFilters={setFilters}
 					siteConfig={siteConfig}
 				/>

@@ -40,10 +40,11 @@ export default async function getSiteConfigSheetData() {
 		if (cleanColumns[columnIdx].toLowerCase().includes("imagem")) {
 			const regex = /\/file\/d\/([^/]+)/;
 			const result = columnData.match(regex);
-			const imageId = result[1];
-			const imageLink = `https://drive.google.com/thumbnail?id=${imageId}&sz=w1000`;
 
-			acc[cleanColumns[columnIdx]] = imageLink;
+			// Célula vazia ou link que não é do Drive: fica sem imagem em vez de quebrar o site
+			acc[cleanColumns[columnIdx]] = result
+				? `https://drive.google.com/thumbnail?id=${result[1]}&sz=w1000`
+				: null;
 		} else {
 			acc[cleanColumns[columnIdx]] = columnData;
 		}
