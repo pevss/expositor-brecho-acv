@@ -1,16 +1,28 @@
-# React + Vite
+# 🛍️ Expositor de Peças — Brechó ACV
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma plataforma desenvolvida para apresentar e facilitar a visualização das peças disponíveis no brechó da **ACV (Associação...)**.
 
-Currently, two official plugins are available:
+O projeto tem como objetivo oferecer uma vitrine digital acessível, permitindo que os visitantes conheçam as peças disponíveis sem precisar consultar diretamente a associação.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 💡 Sobre o projeto
 
-## React Compiler
+A aplicação utiliza o **Google Sheets como fonte de dados**, por meio da Google Sheets API. Essa abordagem permite que os próprios membros da associação gerenciem as informações das peças diretamente em uma planilha, sem a necessidade de acessar ou modificar o código da aplicação.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Dessa forma, a solução combina uma interface web para os visitantes com uma ferramenta de gerenciamento familiar e acessível para a equipe do brechó.
 
-## Expanding the ESLint configuration
+## ✨ Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Exibição das peças disponíveis em formato de catálogo.
+- Visualização individual das peças e suas informações.
+- Integração com Google Sheets para obtenção dos dados.
+- Gerenciamento simplificado do catálogo por meio de uma planilha.
+
+## 🛠️ Tecnologias
+
+- **Frontend:** React
+- **Integração:** Google Sheets API
+- **Fonte de dados:** Google Sheets
+
+## 🚀 Objetivo
+
+Desenvolver uma solução simples, acessível e de fácil manutenção para digitalizar a exposição das peças do brechó, facilitando o acesso às informações tanto para os visitantes quanto para os membros da associação.
