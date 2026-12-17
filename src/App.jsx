@@ -50,7 +50,7 @@ export default function App() {
 			<div ref={piecesRef}>
 				<PiecesSection
 					pieces={filteredPieces}
-					isLoading={arePiecesLoading}
+					isLoading={arePiecesLoading || isSiteConfigLoading}
 					setFilters={setFilters}
 					siteConfig={siteConfig}
 				/>
