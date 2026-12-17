@@ -3,22 +3,26 @@ import { useState, useEffect } from "react";
 import getPiecesSheetData from "../model/getPiecesSheetData";
 
 export default function usePieces() {
-	const [arePiecesLoading, setArePiecesLoading] = useState(false);
+	// Começa como "carregando": na primeira vez que a tela aparece a planilha ainda não respondeu
+	const [arePiecesLoading, setArePiecesLoading] = useState(true);
 	const [pieces, setPieces] = useState([]);
 
 	useEffect(() => {
 		const fetchPieces = async function () {
-			setArePiecesLoading(true);
+			try {
+				const pieces = await getPiecesSheetData();
 
-			const pieces = await getPiecesSheetData();
-
-			setPieces(pieces);
-
-			setArePiecesLoading(false);
+				setPieces(pieces);
+			} catch (error) {
+				console.error("Erro ao carregar as peças:", error);
+			} finally {
+				// Dando certo ou errado, o carregamento terminou
+				setArePiecesLoading(false);
+			}
 		};
 
 		fetchPieces();
-	}, [setPieces]);
+	}, []);
 
 	return {
 		pieces,
