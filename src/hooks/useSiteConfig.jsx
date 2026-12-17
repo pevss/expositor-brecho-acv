@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import getSiteConfigSheetData from "../model/getSiteConfigSheet";
 
 export default function useSiteConfig() {
-	// Começa como "carregando": na primeira vez que a tela aparece a planilha ainda não respondeu
 	const [isSiteConfigLoading, setIsSiteConfigLoading] = useState(true);
 	const [siteConfig, setSiteConfig] = useState({});
 
@@ -16,7 +15,6 @@ export default function useSiteConfig() {
 			} catch (error) {
 				console.error("Erro ao carregar a configuração do site:", error);
 			} finally {
-				// Dando certo ou errado, o carregamento terminou
 				setIsSiteConfigLoading(false);
 			}
 		};

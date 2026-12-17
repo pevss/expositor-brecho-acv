@@ -41,7 +41,6 @@ export default async function getSiteConfigSheetData() {
 			const regex = /\/file\/d\/([^/]+)/;
 			const result = columnData.match(regex);
 
-			// Célula vazia ou link que não é do Drive: fica sem imagem em vez de quebrar o site
 			acc[cleanColumns[columnIdx]] = result
 				? `https://drive.google.com/thumbnail?id=${result[1]}&sz=w1000`
 				: null;

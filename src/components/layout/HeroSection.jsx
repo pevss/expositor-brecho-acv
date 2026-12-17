@@ -3,8 +3,6 @@ import Skeleton from "../ui/Skeleton";
 
 import useImageLoaded from "../../hooks/useImageLoaded";
 
-// No celular: imagem de fundo ocupando a tela toda e textos centralizados em cima.
-// A partir do "md" (768px): textos à esquerda e imagem na metade direita.
 export default function HeroSection({ config, isLoading, onExplore }) {
 	const {
 		textoPrincipalHome,
@@ -16,7 +14,6 @@ export default function HeroSection({ config, isLoading, onExplore }) {
 		imagemHomeCelular,
 	} = config;
 
-	// Cada imagem só aparece depois de baixar
 	const isDesktopImageLoaded = useImageLoaded(imagemHomeComputador);
 	const isMobileImageLoaded = useImageLoaded(imagemHomeCelular);
 
@@ -31,7 +28,6 @@ export default function HeroSection({ config, isLoading, onExplore }) {
 			)}
 
 			<div className="relative flex flex-1 min-h-0 bg-main-bg">
-				{/* Imagem de fundo do celular (some a partir do md) */}
 				<div
 					className={`absolute inset-0 bg-no-repeat bg-cover bg-bottom transition-opacity duration-500 md:hidden ${isMobileImageLoaded ? "opacity-100" : "opacity-0"}`}
 					style={{
@@ -40,8 +36,6 @@ export default function HeroSection({ config, isLoading, onExplore }) {
 							: "none",
 					}}
 				></div>
-
-				{/* Textos e botão */}
 				<div className="relative w-full flex flex-col items-center text-center gap-8 px-6 pt-12 md:w-1/2 md:items-start md:text-left md:justify-center md:gap-11 md:p-10">
 					{isLoading ? (
 						<div className="w-full flex flex-col items-center gap-3 md:items-start md:gap-5">
@@ -73,8 +67,6 @@ export default function HeroSection({ config, isLoading, onExplore }) {
 						</Button>
 					)}
 				</div>
-
-				{/* Imagem do computador (escondida no celular) */}
 				<div className="relative hidden md:block md:w-1/2">
 					{!isDesktopImageLoaded && (
 						<Skeleton className="absolute inset-0" />

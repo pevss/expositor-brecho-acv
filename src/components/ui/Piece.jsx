@@ -1,81 +1,75 @@
 import Button from "./Button";
 import Skeleton from "./Skeleton";
-
-import { StarIcon } from "@phosphor-icons/react";
+import { StatusChip, HighlightChip } from "./Chip";
 
 import { pieceCtaLabel, noPhotoLabel } from "../../config";
 
 import useImageLoaded from "../../hooks/useImageLoaded";
 
 export default function Piece({ piece, onClick }) {
-	const {
-		peca,
-		categoria,
-		tamanhoQuantidade,
-		// preco, // eu real nao sei onde colocar o preco dentro desse componente
-		status,
-		foto,
-		destaque,
-	} = piece;
-
-	const statusSpanStyleMap = {
-		Disponível: "border-leaf-green bg-lime-green/20 text-leaf-green",
-		Reservada: "border-amber-600 bg-amber-300/20 text-amber-600",
-		Vendida: "border-red-900 bg-red-500/20 text-red-900",
-	};
+	const { peca, categoria, tamanhoQuantidade, preco, status, foto, destaque } =
+		piece;
 
 	const isHighlighted = destaque === "Sim";
 
-	// Enquanto a foto do Drive baixa, aparece o bloco "carregando" no lugar dela
 	const isImageLoaded = useImageLoaded(foto);
 
 	return (
-		<li className="flex flex-col gap-0">
+		<li className="flex flex-col gap-0 min-w-0">
 			<div
-				className="relative h-72 bg-no-repeat bg-cover bg-center rounded-t-3xl"
-				style={{ backgroundImage: `url(${foto})` }}
+				className="relative aspect-[3/4] bg-main-bg bg-no-repeat bg-cover bg-center rounded-t-2xl cursor-pointer md:rounded-t-3xl"
+				style={{ backgroundImage: foto ? `url(${foto})` : "none" }}
+				onClick={() => onClick(piece)}
 			>
 				{!foto && (
-					<div className="absolute inset-0 flex items-center justify-center rounded-t-3xl bg-main-bg text-sm text-main-text/60">
+					<div className="absolute inset-0 flex items-center justify-center text-xs text-main-text/60 md:text-sm">
 						{noPhotoLabel}
 					</div>
 				)}
 				{foto && !isImageLoaded && (
-					<Skeleton className="absolute inset-0 rounded-t-3xl" />
+					<Skeleton className="absolute inset-0 rounded-t-2xl md:rounded-t-3xl" />
 				)}
-				<span
-					className={` absolute top-3 right-3 rounded-full border font-semibold text-xs px-3.5 py-1.5 backdrop-blur-xs ${statusSpanStyleMap[status]}`}
-				>
-					{status}
-				</span>
+				{status && (
+					<StatusChip
+						status={status}
+						size="sm"
+						className="absolute top-2 right-2 backdrop-blur-xs md:top-3 md:right-3"
+					/>
+				)}
 				{isHighlighted && (
-					<StarIcon
-						className="absolute top-3 left-3 rounded-full border p-1.5 border-yellow-400 text-yellow-400 bg-yellow-400/20"
-						size={28}
-						weight="fill"
+					<HighlightChip
+						size="sm"
+						className="absolute top-2 left-2 backdrop-blur-xs md:top-3 md:left-3"
 					/>
 				)}
 			</div>
-			<div className="flex flex-col gap-3.5 p-3.5 rounded-b-3xl border-main-border border w-full">
-				<div className="flex flex-col gap-1">
-					<div className="flex justify-between items-center">
-						<span className="font-medium text-base">
-							{categoria}
-						</span>
-						<span className="font-medium text-base">
-							{tamanhoQuantidade}
-						</span>
+			<div className="flex flex-1 flex-col gap-2.5 p-2.5 rounded-b-2xl border-main-border border w-full md:gap-3.5 md:p-3.5 md:rounded-b-3xl">
+				<div className="flex flex-col gap-0.5 md:gap-1">
+					<div className="flex justify-between items-center gap-2 text-xs font-medium md:text-base">
+						<span className="truncate">{categoria}</span>
+						<span className="shrink-0">{tamanhoQuantidade}</span>
 					</div>
 					<span
-						className="font-semibold text-xl truncate capitalize"
+						className="font-semibold text-sm truncate capitalize md:text-xl"
 						title={peca}
 					>
 						{peca}
 					</span>
+					{preco && (
+						<span className="font-bold text-sm text-leaf-green md:text-lg">
+							{preco}
+						</span>
+					)}
 				</div>
-				<Button onClick={() => onClick(piece)} isFullWidth={true}>
-					{pieceCtaLabel}
-				</Button>
+				<div className="mt-auto">
+					<Button
+						onClick={() => onClick(piece)}
+						isFullWidth={true}
+						size="compact"
+					>
+						{pieceCtaLabel}
+					</Button>
+				</div>
 			</div>
 		</li>
 	);
